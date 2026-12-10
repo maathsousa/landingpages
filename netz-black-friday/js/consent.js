@@ -3,16 +3,26 @@
    - Medição e marketing: desligados até a pessoa aceitar.
    - A escolha vale por 12 meses e pode ser mudada a qualquer momento pelo link "Preferências de cookies".
 
-   PARA LIGAR O RASTREAMENTO NO FUTURO:
-   1. Preencha GTM_ID abaixo (ex.: 'GTM-TSHJPG7M').
-   2. Libere o Google na CSP: no index.html (meta Content-Security-Policy) e nos cabeçalhos da hospedagem
-      (_headers, vercel.json ou .htaccess), adicione em script-src, img-src e connect-src:
-      https://www.googletagmanager.com https://*.google-analytics.com https://*.googleadservices.com https://*.google.com https://*.doubleclick.net
-   3. No GTM, configure as tags respeitando o Consent Mode (analytics_storage / ad_storage). */
+   TAG DO GOOGLE (GA4 G-101H3SE3LL): carrega em toda visita com o Consent Mode v2 (padrão "negado", definido em
+   js/boot.js). Sem consentimento o Google só recebe sinais sem cookies; ao aceitar, passa a medir por completo.
+   É o mesmo snippet gtag.js oficial, só que fora do HTML (a CSP não permite script inline).
+   A CSP já libera os domínios do Google no index.html, na política e em _headers, vercel.json e .htaccess.
+   Para usar um GTM no lugar ou junto, preencha GTM_ID abaixo (ex.: 'GTM-TSHJPG7M'). */
 (function () {
   'use strict';
 
-  var GTM_ID = '';                 // vazio = nenhuma ferramenta de rastreamento é carregada
+  var GA_ID = 'G-101H3SE3LL';      // tag do Google (GA4 / Google Ads)
+  var GTM_ID = '';                 // vazio = não carrega GTM
+
+  /* Tag do Google (gtag.js), equivalente ao snippet oficial */
+  if (GA_ID) {
+    var tag = document.createElement('script');
+    tag.async = true;
+    tag.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA_ID);
+    document.head.appendChild(tag);
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID);
+  }
   var CHAVE = 'netz_consentimento';
   var VERSAO = 1;                  // aumente se as categorias mudarem, para pedir o consentimento de novo
   var VALIDADE_DIAS = 365;

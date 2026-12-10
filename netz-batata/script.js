@@ -8,21 +8,6 @@ const nav=el('nav');
 const navCheck=()=>nav.classList.toggle('solid',scrollY>40);
 addEventListener('scroll',navCheck,{passive:true});navCheck();
 
-/* ---------- Vídeo de fundo do topo ---------- */
-const vid=el('heroVideo'), vBtn=el('videoToggle');
-if(vid){
-  const pick=()=>matchMedia('(max-width: 760px)').matches?vid.dataset.srcSm:vid.dataset.srcLg;
-  const setPaused=p=>{vBtn.setAttribute('aria-pressed',p);vBtn.setAttribute('aria-label',p?'Tocar vídeo de fundo':'Pausar vídeo de fundo')};
-  if(reduce){setPaused(true)}            // movimento reduzido: fica a imagem parada
-  else{vid.src=pick();vid.play().catch(()=>setPaused(true))}
-  vBtn.addEventListener('click',()=>{
-    if(!vid.src) vid.src=pick();
-    if(vid.paused){vid.play();setPaused(false)}else{vid.pause();setPaused(true)}
-  });
-  // economiza bateria: pausa quando o topo sai da tela
-  new IntersectionObserver(([e])=>{if(vBtn.getAttribute('aria-pressed')==='true')return;e.isIntersecting?vid.play().catch(()=>{}):vid.pause()}).observe(el('topo'));
-}
-
 /* ---------- Simulador ---------- */
 const DESCONTO=0.15, PRECO_SACA=80, F_CO2=791/150; // CO2: proporção da calculadora do site NETZ (R$150/mês → 791 kg/ano)
 const MIN=150, MAX=50000, range=el('conta');
@@ -76,19 +61,11 @@ gsap.registerPlugin(ScrollTrigger);
 
 /* ---------- Abertura ---------- */
 gsap.timeline({defaults:{ease:'power3.out'}})
-  .from('.hero-video',{scale:1.15,duration:2.6,ease:'power2.out'},0)
-  .from('.hero-shade',{opacity:.4,duration:1.8},0)
   .from('.hero h1 .ln>span',{yPercent:110,duration:1.1,stagger:.1},.3)
   .from('.h-in',{y:24,opacity:0,duration:.9,stagger:.12},.8)
   .from('.chip',{scale:.8,opacity:0,duration:.6,stagger:.08,ease:'back.out(2)'},1.1)
   .from('.nav',{y:-30,opacity:0,duration:.8},.9)
   .from('.scroll-hint',{opacity:0,duration:.8},1.7);
-
-/* Rolagem no hero: o vídeo se move devagar, o texto sai */
-const heroST={trigger:'.hero',start:'top top',end:'bottom top',scrub:true};
-gsap.to('#heroVideo',{yPercent:12,scale:1.08,ease:'none',scrollTrigger:heroST});
-gsap.to('.hero-copy',{y:-110,opacity:0,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'70% top',scrub:true}});
-
 
 /* ---------- Como funciona: sol percorre o arco ---------- */
 const arcFill=el('arcFill'), arcLen=arcFill.getTotalLength(), arcSvg=el('arc'), sunlet=el('sunlet'), host=el('jornadaPin');

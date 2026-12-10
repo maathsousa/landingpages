@@ -5,7 +5,10 @@ description: Cria uma nova landing page da NETZ Energia para uma cultura agríco
 
 # Nova landing page NETZ por cultura
 
-Argumento: o tema (cultura, criação ou região), ex.: `soja`. Sem argumento, pergunte o tema.
+Argumento: o tema (cultura, criação, região ou **campanha**), ex.: `soja`. Sem argumento, pergunte o tema.
+**Campanha** (ex.: Black Friday): estude a campanha no site da NETZ (o pop-up da home é uma imagem: leia o texto dela),
+use só o que ela promete, mostre as condições na íntegra e faça a página trocar sozinha depois do prazo.
+Modelo: `netz-black-friday/` e `memoria/project-netz-black-friday.md`.
 Responda sempre em pt-BR. Commit/push só quando o usuário pedir.
 
 ## O que já é fixo (não perguntar)
@@ -21,8 +24,11 @@ WhatsApp/telefone: +55 31 3268-9333.
 Montserrat (títulos) e Open Sans (texto), hospedadas localmente. Logo e favicon em `netz-laranja/img/`.
 
 **Estrutura (5 seções, pouco texto, foco em conversão):**
-1. Hero com vídeo real da cultura (Pexels, comprimido em 480p e 720p + poster), título
-   "Energia mais barata para <o seu/a sua> <lugar da cultura>" e CTA.
+1. **Hero 3D guiado pela rolagem** (padrão desde 23/11/2026, ver `memoria/padrao-hero-3d.md`): o produto da
+   cultura atravessa 4 etapas (destaque → processo → aparelho que acende em amarelo NETZ = energia → produto final),
+   com o texto mudando junto. Etapa 0 é o hero de sempre: título "Energia mais barata para <o seu/a sua> <lugar da
+   cultura>", texto de apoio e CTA. Café: grão → moedor → cafeteira → xícara. Laranja: laranja → caixa → espremedor → suco.
+   Batata: pé de batata → lavadora → fritadeira → fritas. Black Friday: conta → usina solar → rede → conta pela metade (cofrinho recusado).
 2. Como funciona: diagrama usina → rede → propriedade → conta, com uma animação ligada à dor de energia da cultura.
 3. Simulador na unidade de produção da cultura: conta mensal + produção + preço da unidade → economia
    em unidades de produção e custo de energia por unidade (desconto de até 15%). Nunca use métricas genéricas
@@ -30,7 +36,7 @@ Montserrat (títulos) e Open Sans (texto), hospedadas localmente. Logo e favicon
 4. FAQ curta.
 5. CTA final com uma cena de encerramento ligada à cultura (café: amanhecer; laranja: pôr do sol no pomar).
 
-Sem depoimentos, sem seção "onde atendemos", sem 3D.
+Sem depoimentos, sem seção "onde atendemos". 3D só no hero (o resto da página segue 2D).
 
 **Técnica (copiar da LP mais recente, hoje `netz-laranja/`):**
 - HTML/CSS/JS estático em `landingpages/netz-<cultura>/`; GSAP + ScrollTrigger locais em `js/vendor/`.
@@ -59,13 +65,21 @@ Sem depoimentos, sem seção "onde atendemos", sem 3D.
 3. **Entrevista curta** (AskUserQuestion, uma rodada só, com recomendação marcada):
    - paleta de destaque da cultura (proponha 2 a 3, sempre com o roxo NETZ na estrutura);
    - skill de design (ui-taste foi usada no café; impeccable + design-taste-frontend na laranja);
+   - a história do hero 3D: os 4 objetos (destaque, processo, aparelho de energia, final), com uma proposta pronta;
+     nada de cortar o produto se ele for fruta (a laranja cortada foi rejeitada);
    - animação principal e cena final;
    - números padrão do simulador (proponha com base na pesquisa).
    Não pergunte o que já está fixo acima.
-4. **Montar** `netz-<cultura>/` copiando a base técnica da laranja e trocando conteúdo, paleta, vídeo,
+4. **Montar** `netz-<cultura>/` copiando a base técnica da laranja e trocando conteúdo, paleta,
    ilustrações e simulador. Apague restos da cultura anterior (grep por "laranja"/"pomar"/"caixa").
+   **Hero 3D:** copie `netz-laranja/js/hero3d.js`, `js/vendor/three.module.min.js` (0.170), `RoomEnvironment.js`,
+   o HTML do hero e o bloco "Hero" do CSS; troque só os objetos dentro de `aplica(p, t)` e os textos das etapas.
+   Siga `memoria/padrao-hero-3d.md` (transições, o que já foi rejeitado e as armadilhas do login e da CSP).
+   Gere `img/hero-<cultura>-3d.webp` como imagem estática.
 5. **Conferir no navegador** (servidor `python -m http.server` na raiz; Playwright em 1440×900 e 390×844):
    sem erros no console e sem violação de CSP, simulador calcula certo, cookies aparecem, reduced-motion ok.
+   Hero 3D: percorra as 4 etapas quadro a quadro nos dois tamanhos e teste também pela tela de login
+   (`node scripts/protect.mjs <pasta>` com SITE_USER/SITE_PASSWORD, servir a pasta e entrar em contexto novo).
 6. **Cadastrar no hub** (`landingpages/index.html`): novo card `card card--<cultura>` antes do "Em breve",
    com `--acento` em `hub.css`, título igual ao hero. Capture o hero em 1440×900 (esconda o aviso de cookies
    removendo a classe `tem-aviso-cookie` do `<html>` e ocultando o banner e o botão de WhatsApp; nunca use

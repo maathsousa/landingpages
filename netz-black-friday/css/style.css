@@ -192,21 +192,27 @@ html { scrollbar-color: var(--roxo-600) var(--polpa-2); }
 .faq details p { padding: 0 52px 24px 0; color: var(--tinta-2); max-width: 62ch; }
 
 
-/* ---------- Rodapé ---------- */
-.rodape { background: var(--roxo-950); color: rgba(255, 255, 255, .78); padding-top: 68px; font-size: .95rem; }
-.rodape__grid { display: grid; gap: 36px; grid-template-columns: 1fr; padding-bottom: 44px; }
-@media (min-width: 760px) { .rodape__grid { grid-template-columns: 1.6fr 1fr 1fr; } }
-.rodape__logo { width: 118px; height: auto; color: var(--branco); margin-bottom: 14px; }
-.rodape__h { font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--laranja-claro); margin-bottom: 12px; }
-.rodape ul { display: grid; gap: 8px; }
-.rodape a { text-decoration: none; transition: color .2s var(--ease); }
-.rodape a:hover { color: var(--laranja-claro); }
-.rodape__base { border-top: 1px solid rgba(216, 208, 247, .16); padding-top: 22px; padding-bottom: 96px; display: grid; gap: 10px; font-size: .82rem; color: rgba(255, 255, 255, .66); }
-.rodape__legal { display: flex; flex-wrap: wrap; gap: 6px 22px; }
-.rodape__legal a, .rodape__link-btn { color: rgba(255, 255, 255, .86); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(248, 166, 70, .55); }
+/* ---------- Rodapé (conteúdo do site da NETZ, na cor da LP) ---------- */
+.rodape { background: var(--roxo-950); color: rgba(255, 255, 255, .82); padding-top: 48px; font-size: .95rem; }
+.rodape__grid { display: grid; gap: 32px; grid-template-columns: 1fr; padding-bottom: 28px; }
+@media (min-width: 760px) { .rodape__grid { grid-template-columns: repeat(3, 1fr); } }
+.rodape__h { font-size: .85rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--laranja-claro); margin-bottom: 14px; }
+.rodape ul { display: grid; gap: 10px; }
+.rodape a, .rodape__link-btn { color: rgba(255, 255, 255, .86); text-decoration: none; transition: color .2s var(--ease); }
+.rodape a:hover, .rodape__link-btn:hover { color: var(--laranja-claro); text-decoration: underline; text-underline-offset: 3px; }
 .rodape__link-btn { border: 0; background: none; padding: 0; font: inherit; cursor: pointer; }
-.rodape__link-btn:hover { color: var(--laranja-claro); }
-.rodape__fontes { max-width: 90ch; }
+.rodape__ctt { display: inline-flex; align-items: center; gap: 10px; }
+.rodape__ctt .ico { width: 20px; height: 20px; }
+.rodape__redes { display: flex; gap: 12px; margin-top: 14px; }
+.rodape__redes a { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; border: 1.5px solid rgba(216, 208, 247, .3); }
+.rodape__redes a:hover { border-color: var(--laranja-claro); }
+.rodape__redes .ico { width: 20px; height: 20px; }
+.rodape__fontes { text-align: center; font-size: .8rem; color: rgba(255, 255, 255, .62); padding-bottom: 24px; }
+.rodape__barra { border-top: 1px solid rgba(216, 208, 247, .16); padding: 20px 0 96px; font-size: .82rem; text-align: center; color: rgba(255, 255, 255, .66); }
+.rodape__barra p + p { margin-top: 6px; }
+.rodape .rodape__barra a { color: rgba(255, 255, 255, .86); text-decoration: none; }
+.rodape .rodape__barra a:hover { color: var(--laranja-claro); text-decoration: underline; }
+@media (min-width: 760px) { .rodape__barra { padding-bottom: 18px; } }
 
 /* ---------- WhatsApp flutuante ---------- */
 .whats { position: fixed; right: 18px; bottom: 18px; z-index: 60; display: grid; place-items: center; width: 58px; height: 58px; border-radius: 50%; background: var(--folha); color: var(--branco); box-shadow: 0 10px 24px -8px rgba(20, 13, 56, .6); transition: transform .2s var(--ease), background-color .2s var(--ease), opacity .25s var(--ease); }

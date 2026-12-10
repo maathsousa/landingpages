@@ -5,26 +5,33 @@
    a casa e o comércio iluminados. Mesmo padrão das outras LPs (ver memoria/padrao-hero-3d.md). Tudo modelado em código.
    (O cofrinho da primeira versão foi recusado pelo usuário em 24/11/2026: "ficou esquisito".)
    Sem WebGL: fica img/hero-black-friday-3d.webp. Com "menos movimento": cena parada na conta. */
-import * as THREE from './vendor/three.module.min.js';
-import { RoomEnvironment } from './vendor/RoomEnvironment.js';
+// No celular não há animação: fica só a imagem parada da conta (img/hero-black-friday-3d.webp) e o Three.js nem é baixado.
+const CELULAR = window.matchMedia('(max-width: 899px)').matches;
+let THREE, RoomEnvironment;
 
 let hero, canvas;
 
 // Só uma vez por página, com o HTML pronto e depois do GSAP (a tela de login do site publicado recria este script).
 let buscas = 0;
 function comeca() {
-  if (window.__netzHero3d) return;
+  if (CELULAR || window.__netzHero3d) return;
   hero = document.querySelector('[data-hero3d]');
   canvas = hero && hero.querySelector('[data-hero-canvas]');
   if (!hero || !canvas) { if (++buscas < 100) setTimeout(comeca, 100); return; }
   window.__netzHero3d = true;
   let tentativas = 0;
   (function espera() {
-    if ((window.gsap && window.ScrollTrigger) || !document.documentElement.classList.contains('motion') || ++tentativas > 60) init();
+    if ((window.gsap && window.ScrollTrigger) || !document.documentElement.classList.contains('motion') || ++tentativas > 60) carrega();
     else setTimeout(espera, 50);
   })();
 }
 comeca();
+
+function carrega() {
+  Promise.all([import('./vendor/three.module.min.js'), import('./vendor/RoomEnvironment.js')])
+    .then(([t, r]) => { THREE = t; RoomEnvironment = r.RoomEnvironment; init(); })
+    .catch(() => {}); // falhou o download: fica a imagem estática
+}
 
 function init() {
   const root = document.documentElement;

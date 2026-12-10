@@ -22,7 +22,6 @@
   <link rel="preload" as="font" type="font/woff2" href="fonts/montserrat-latin.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="fonts/opensans-latin.woff2" crossorigin>
   <link rel="stylesheet" href="css/fonts.css">
-  <link rel="preload" as="image" href="img/cafe-fileiras-poster.jpg" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css">
 
   <script src="js/boot.js"></script>
@@ -122,22 +121,54 @@
   </header>
 
   <main id="conteudo">
-    <!-- HERO -->
-    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
-      <div class="hero__media" aria-hidden="true">
-        <video class="hero__img" autoplay muted loop playsinline preload="auto" poster="img/cafe-fileiras-poster.jpg" data-hero-video>
-          <source src="img/cafe-fileiras-480.mp4" type="video/mp4" media="(max-width: 760px)">
-          <source src="img/cafe-fileiras-720.mp4" type="video/mp4">
-        </video>
-      </div>
-      <div class="hero__inner wrap">
-        <p class="hero__kicker" data-hero>Energia solar por assinatura para produtores de café</p>
-        <h1 class="hero__titulo" id="hero-titulo" data-hero>Energia mais barata para a sua fazenda de café.</h1>
-        <p class="hero__texto" data-hero>Da irrigação ao secador, a sua propriedade recebe desconto na conta de luz com energia limpa das usinas da NETZ. <strong>Sem obra, sem investimento e sem taxa de adesão.</strong></p>
-        <div class="hero__acoes" data-hero>
-          <a class="btn" data-cta href="https://www.netzenergia.com.br/jornada-do-cliente">Quero energia NETZ <svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
-          <a class="link-claro" href="#como-funciona">Entenda como funciona</a>
+    <!-- HERO: do grão à xícara em 3D, guiado pela rolagem (js/hero3d.js). Sem WebGL, fica a imagem estática. -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo" data-hero3d>
+      <div class="hero__palco">
+        <div class="hero__cena" aria-hidden="true">
+          <img class="hero__poster" src="img/hero-cafe-3d.webp" alt="" width="827" height="900" decoding="async" fetchpriority="high">
+          <canvas class="hero__canvas" data-hero-canvas></canvas>
         </div>
+
+        <div class="hero__inner wrap">
+          <div class="hero__etapa is-ativo" data-etapa="0">
+            <p class="hero__kicker" data-hero>Energia solar por assinatura para produtores de café</p>
+            <h1 class="hero__titulo" id="hero-titulo" data-hero>Energia mais barata para a sua fazenda de café.</h1>
+            <p class="hero__texto" data-hero>Da irrigação ao secador, a sua propriedade recebe desconto na conta de luz com energia limpa das usinas da NETZ. <strong>Sem obra, sem investimento e sem taxa de adesão.</strong></p>
+            <div class="hero__acoes" data-hero>
+              <a class="btn" data-cta href="https://www.netzenergia.com.br/jornada-do-cliente">Quero energia NETZ <svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
+              <a class="link-claro" href="#como-funciona">Entenda como funciona</a>
+            </div>
+          </div>
+
+          <div class="hero__etapa" data-etapa="1">
+            <p class="hero__kicker">Na fazenda</p>
+            <h2 class="hero__subtitulo">Cada etapa do café puxa energia.</h2>
+            <p class="hero__texto">Irrigação, secador, beneficiamento e moagem: a conta de luz pesa a safra inteira.</p>
+          </div>
+
+          <div class="hero__etapa" data-etapa="2">
+            <p class="hero__kicker">Com a NETZ</p>
+            <h2 class="hero__subtitulo">A energia vem do sol, pela mesma rede.</h2>
+            <p class="hero__texto">As usinas solares da NETZ geram a energia e a distribuidora entrega como sempre. <strong>Nenhuma placa na fazenda.</strong></p>
+          </div>
+
+          <div class="hero__etapa" data-etapa="3">
+            <p class="hero__kicker">Na sua conta</p>
+            <h2 class="hero__subtitulo">E o que sobra fica no seu café.</h2>
+            <p class="hero__texto">O desconto chega direto na conta de luz, todo mês, sem investimento e sem taxa de adesão.</p>
+            <div class="hero__acoes">
+              <a class="btn" data-cta href="https://www.netzenergia.com.br/jornada-do-cliente">Quero energia NETZ <svg class="ico" aria-hidden="true"><use href="#i-seta"/></svg></a>
+            </div>
+          </div>
+        </div>
+
+        <ol class="hero__trilha" aria-hidden="true">
+          <li data-marco="0">Grão</li>
+          <li data-marco="1">Moedor</li>
+          <li data-marco="2">Cafeteira</li>
+          <li data-marco="3">Xícara</li>
+        </ol>
+        <p class="hero__rolar" aria-hidden="true">Role para ver</p>
       </div>
     </section>
 
@@ -516,6 +547,7 @@
   <script src="js/vendor/gsap.min.js" defer></script>
   <script src="js/vendor/ScrollTrigger.min.js" defer></script>
   <script src="js/main.js" defer></script>
+  <script type="module" src="js/hero3d.js"></script>
   <script src="js/consent.js" defer></script>
 </body>
 </html>

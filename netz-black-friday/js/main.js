@@ -40,13 +40,13 @@
     var txt = document.querySelector('[data-contagem-txt]');
     var resto = 'para assinar com 50% de economia na primeira conta';
     if (dias <= 1) {
-      if (heroPrazo) heroPrazo.innerHTML = '<strong>Último dia:</strong> assinaturas até hoje, 10 de dezembro, às 23h59.';
+      if (heroPrazo) heroPrazo.innerHTML = '<strong>Último dia</strong> da Black Friday NETZ: assinaturas até hoje, às 23h59.';
       if (num) num.textContent = 'Hoje';
       if (txt) txt.textContent = 'é o último dia ' + resto;
     } else {
       var plural = dias + ' dias';
-      if (heroPrazo) heroPrazo.innerHTML = '<strong>Faltam ' + plural + '.</strong> Prazo estendido até 10 de dezembro.';
-      if (num) num.textContent = plural;
+      if (heroPrazo) heroPrazo.innerHTML = '<strong>Faltam ' + plural + '</strong> para o fim da Black Friday NETZ.';
+      if (num) num.textContent = 'Faltam ' + plural;
       if (txt) txt.textContent = resto;
     }
   })();

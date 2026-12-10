@@ -19,3 +19,5 @@ Atualizações de 12/11/2026: o usuário mandou tirar a laranja em corte do hero
 
 **Why:** campanhas de Google Ads/SEO por cultura; a irrigação é a principal dor de energia do citricultor.
 **How to apply:** manter o padrão (5 seções, simulador, LGPD) nas próximas LPs de cultura.
+
+Hero 3D (23/11/2026): o vídeo do hero virou uma cena Three.js guiada pela rolagem: laranja no galho → cai na caixa de colheita de ripas, que enche → as laranjas voam inteiras para a cúpula do espremedor automático, que acende em amarelo NETZ → copo de suco entre duas laranjas inteiras. A laranja nunca aparece cortada. Sem rótulo acima dos títulos. js/vendor/three foi atualizado para 0.170 (o laranja3d.js antigo continua desligado). Backup em backups/netz-laranja-hero-video-2026-11-23/. Ver [[padrao-hero-3d]].

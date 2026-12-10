@@ -19,3 +19,5 @@ Segurança e LGPD (2026-11-12): CSP rígida ('self', sem inline) na meta tag e e
 
 **Why:** usar campanhas de Google Ads e SEO para atrair produtores rurais.
 **How to apply:** em novas LPs, reusar este modelo e paleta. Ver [[feedback-skill-landing-pages]].
+
+Hero 3D (23/11/2026): o vídeo do hero virou uma cena Three.js guiada pela rolagem: grão → moedor manual → cafeteira italiana no fogão por indução, que acende em amarelo NETZ (a energia) → xícara com vapor. Na passagem moedor → cafeteira, a cafeteira entra deslizando, a tampa abre e o pó cai em arco (a primeira versão, com o moedor empilhado em cima, ficou "esquisita"). Backup do hero em vídeo em backups/netz-cafe-hero-video-2026-11-23/. Ver [[padrao-hero-3d]].

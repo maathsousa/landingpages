@@ -12,10 +12,10 @@
     "semantic_hash": "22342885bac22288604d05e9f83c9e19"
   },
   "netz-cafe/js/main.js": {
-    "mtime": 1794420410.7008727,
-    "seen": 1794572606.4998345,
-    "ast_hash": "06eea6265beebae4a9c01284c52f46c7",
-    "semantic_hash": "06eea6265beebae4a9c01284c52f46c7"
+    "mtime": 1795443006.7251213,
+    "seen": 1795445562.0012314,
+    "ast_hash": "39c55fb59ec72ce242006e1e6f2c4f61",
+    "semantic_hash": "39c55fb59ec72ce242006e1e6f2c4f61"
   },
   "netz-cafe/vercel.json": {
     "mtime": 1794481551.0537155,
@@ -36,10 +36,10 @@
     "semantic_hash": "22342885bac22288604d05e9f83c9e19"
   },
   "netz-laranja/js/main.js": {
-    "mtime": 1794501290.3545759,
-    "seen": 1794572606.4998884,
-    "ast_hash": "db97adaa60249d12c5afffead77808cb",
-    "semantic_hash": "db97adaa60249d12c5afffead77808cb"
+    "mtime": 1795444937.4096036,
+    "seen": 1795445562.0012434,
+    "ast_hash": "017966d5e997e10b9d10876be770f048",
+    "semantic_hash": "017966d5e997e10b9d10876be770f048"
   },
   "netz-laranja/vercel.json": {
     "mtime": 1794483434.4785533,
@@ -54,16 +54,16 @@
     "semantic_hash": "7e97e21f8d2b0d14d2384de564f1da37"
   },
   "index.html": {
-    "mtime": 1794508963.6717021,
-    "seen": 1794572606.499922,
-    "ast_hash": "8f13e025f370405113d1ee5d4f90654d",
-    "semantic_hash": "8f13e025f370405113d1ee5d4f90654d"
+    "mtime": 1795463728.4701877,
+    "seen": 1795464157.973801,
+    "ast_hash": "9fff7484129b27803093b24d10bd1f91",
+    "semantic_hash": "9fff7484129b27803093b24d10bd1f91"
   },
   "memoria/README.md": {
-    "mtime": 1794572316.9152615,
-    "seen": 1794572606.499934,
-    "ast_hash": "c6537aa28ee08cc9634b9d1bfcd8d548",
-    "semantic_hash": "c6537aa28ee08cc9634b9d1bfcd8d548"
+    "mtime": 1795463843.114074,
+    "seen": 1795464157.9738054,
+    "ast_hash": "64f1850aae43bc4d0129a15e3ec7a300",
+    "semantic_hash": "64f1850aae43bc4d0129a15e3ec7a300"
   },
   "memoria/feedback-skill-landing-pages.md": {
     "mtime": 1794572314.414601,
@@ -72,16 +72,16 @@
     "semantic_hash": "082792c31d3cbc6212256a161ce6a662"
   },
   "memoria/project-netz-cafe.md": {
-    "mtime": 1794572315.021914,
-    "seen": 1794572606.5002394,
-    "ast_hash": "f10679e57a4d0452eab0815177b415eb",
-    "semantic_hash": "f10679e57a4d0452eab0815177b415eb"
+    "mtime": 1795445251.846174,
+    "seen": 1795445562.001253,
+    "ast_hash": "e2cc3d6d55752e515f7264dce9e5e4a2",
+    "semantic_hash": "e2cc3d6d55752e515f7264dce9e5e4a2"
   },
   "memoria/project-netz-laranja.md": {
-    "mtime": 1794572315.5790105,
-    "seen": 1794572606.5002542,
-    "ast_hash": "b16232d424f58b4d8534dbe65f301067",
-    "semantic_hash": "b16232d424f58b4d8534dbe65f301067"
+    "mtime": 1795445251.8475664,
+    "seen": 1795445562.0012553,
+    "ast_hash": "4985e7660ce0a29a37dbe12c17c5d1d5",
+    "semantic_hash": "4985e7660ce0a29a37dbe12c17c5d1d5"
   },
   "memoria/project-repo-hub.md": {
     "mtime": 1794572316.1434245,
@@ -96,27 +96,177 @@
     "semantic_hash": "9979d7235e7b217f376ef0aec6eb6e0a"
   },
   "netz-cafe/index.html": {
-    "mtime": 1794481436.8419523,
-    "seen": 1794572606.500293,
-    "ast_hash": "227f68688813f1ed4da94f1bd4126890",
-    "semantic_hash": "227f68688813f1ed4da94f1bd4126890"
+    "mtime": 1795443853.0501332,
+    "seen": 1795445562.0012577,
+    "ast_hash": "1d1e5ff9acb862fe4fef57e72b5663bd",
+    "semantic_hash": "1d1e5ff9acb862fe4fef57e72b5663bd"
   },
   "netz-cafe/politica-de-privacidade.html": {
-    "mtime": 1794481726.8874893,
-    "seen": 1794572606.5003011,
-    "ast_hash": "58264af1d03478865c6e7746b8347712",
-    "semantic_hash": "58264af1d03478865c6e7746b8347712"
+    "mtime": 1794583074.4110315,
+    "seen": 1795445562.001259,
+    "ast_hash": "d67fac4d88c460331d635ba3bdd34dc9",
+    "semantic_hash": "d67fac4d88c460331d635ba3bdd34dc9"
   },
   "netz-laranja/index.html": {
-    "mtime": 1794501263.898379,
-    "seen": 1794572606.500308,
-    "ast_hash": "404d5ff120ba9b0c52cd48d9e27ac683",
-    "semantic_hash": "404d5ff120ba9b0c52cd48d9e27ac683"
+    "mtime": 1795447844.293985,
+    "seen": 1795464157.973842,
+    "ast_hash": "d545e01ce29ab709744970ac14b96376",
+    "semantic_hash": "d545e01ce29ab709744970ac14b96376"
   },
   "netz-laranja/politica-de-privacidade.html": {
-    "mtime": 1794483855.0790977,
-    "seen": 1794572606.5003157,
-    "ast_hash": "6735bb286cd049f089d9c499a620ccfa",
-    "semantic_hash": "6735bb286cd049f089d9c499a620ccfa"
+    "mtime": 1794583074.5317864,
+    "seen": 1795445562.0012639,
+    "ast_hash": "6ec65284252cf517be06c8ab36c2e9ca",
+    "semantic_hash": "6ec65284252cf517be06c8ab36c2e9ca"
+  },
+  ".github/workflows/static.yml": {
+    "mtime": 1794833865.0454848,
+    "seen": 1795445562.0012128,
+    "ast_hash": "f836a73096c37700c0dbb2388027ee35",
+    "semantic_hash": "f836a73096c37700c0dbb2388027ee35"
+  },
+  "netz-batata/assets/js/consent.js": {
+    "mtime": 1794582668.4912314,
+    "seen": 1795445562.0012188,
+    "ast_hash": "49ec31bf803111b76fd865d5526427aa",
+    "semantic_hash": "49ec31bf803111b76fd865d5526427aa"
+  },
+  "netz-batata/script.js": {
+    "mtime": 1795447384.1025276,
+    "seen": 1795464157.9736452,
+    "ast_hash": "ecd89ffb457a02c43cdfb429ac24f018",
+    "semantic_hash": "ecd89ffb457a02c43cdfb429ac24f018"
+  },
+  "netz-cafe/js/hero3d.js": {
+    "mtime": 1795444406.5713265,
+    "seen": 1795445562.0012298,
+    "ast_hash": "e6be05ce2f2c1803bab54bb2a14f0f11",
+    "semantic_hash": "e6be05ce2f2c1803bab54bb2a14f0f11"
+  },
+  "netz-irrigacao/js/boot.js": {
+    "mtime": 1794593468.731652,
+    "seen": 1795445562.0012343,
+    "ast_hash": "e940d1505cd8f09a6fd8ebcd94991838",
+    "semantic_hash": "e940d1505cd8f09a6fd8ebcd94991838"
+  },
+  "netz-irrigacao/js/consent.js": {
+    "mtime": 1794593468.7256386,
+    "seen": 1795445562.0012355,
+    "ast_hash": "22342885bac22288604d05e9f83c9e19",
+    "semantic_hash": "22342885bac22288604d05e9f83c9e19"
+  },
+  "netz-irrigacao/js/main.js": {
+    "mtime": 1794593848.4045773,
+    "seen": 1795445562.0012367,
+    "ast_hash": "48b49b7151454f472de85a746c66c69c",
+    "semantic_hash": "48b49b7151454f472de85a746c66c69c"
+  },
+  "netz-irrigacao/vercel.json": {
+    "mtime": 1794593468.6964712,
+    "seen": 1795445562.001238,
+    "ast_hash": "22939238a7ec0424f45f0171357538ed",
+    "semantic_hash": "22939238a7ec0424f45f0171357538ed"
+  },
+  "netz-laranja/js/hero3d.js": {
+    "mtime": 1795445133.9329185,
+    "seen": 1795445562.0012424,
+    "ast_hash": "1a7850ea25475e13d3f73bc2df7a3a9d",
+    "semantic_hash": "1a7850ea25475e13d3f73bc2df7a3a9d"
+  },
+  "scripts/protect.mjs": {
+    "mtime": 1794833670.898362,
+    "seen": 1795445562.0012462,
+    "ast_hash": "90636de6c66ffc02aa1c6b8bf1c7e6ab",
+    "semantic_hash": "90636de6c66ffc02aa1c6b8bf1c7e6ab"
+  },
+  "scripts/testar-login.ps1": {
+    "mtime": 1794834048.168754,
+    "seen": 1795445562.0012472,
+    "ast_hash": "c95efe471af79f84d9acf168c3c35edb",
+    "semantic_hash": "c95efe471af79f84d9acf168c3c35edb"
+  },
+  "memoria/padrao-hero-3d.md": {
+    "mtime": 1795463843.114074,
+    "seen": 1795464157.9738107,
+    "ast_hash": "b814849b51a8d68db4e1de9b4edd80aa",
+    "semantic_hash": "b814849b51a8d68db4e1de9b4edd80aa"
+  },
+  "memoria/project-netz-irrigacao.md": {
+    "mtime": 1794594223.5313787,
+    "seen": 1795445562.001254,
+    "ast_hash": "205c27aa249824e357d3ac372279ff24",
+    "semantic_hash": "205c27aa249824e357d3ac372279ff24"
+  },
+  "netz-batata/index.html": {
+    "mtime": 1795447365.8894305,
+    "seen": 1795464157.9738247,
+    "ast_hash": "1fd1620244cacd924ad4be0045eb1ce0",
+    "semantic_hash": "1fd1620244cacd924ad4be0045eb1ce0"
+  },
+  "netz-irrigacao/index.html": {
+    "mtime": 1794595495.092491,
+    "seen": 1795445562.00126,
+    "ast_hash": "0df972416fc4a03ec3bfd595958179b1",
+    "semantic_hash": "0df972416fc4a03ec3bfd595958179b1"
+  },
+  "netz-irrigacao/politica-de-privacidade.html": {
+    "mtime": 1795445612.0539007,
+    "seen": 1795464157.9738379,
+    "ast_hash": "a9023581245ef653b1cb16cca2ec72c6",
+    "semantic_hash": "a9023581245ef653b1cb16cca2ec72c6"
+  },
+  "netz-batata/assets/js/hero3d.js": {
+    "mtime": 1795447574.536314,
+    "seen": 1795464157.973633,
+    "ast_hash": "c2bf91f880a78bddcdc9f0c104a646d9",
+    "semantic_hash": "c2bf91f880a78bddcdc9f0c104a646d9"
+  },
+  "netz-black-friday/js/boot.js": {
+    "mtime": 1795462804.9403155,
+    "seen": 1795464157.9736557,
+    "ast_hash": "860d6d85b7292b5c33d713f33ee2dd7a",
+    "semantic_hash": "860d6d85b7292b5c33d713f33ee2dd7a"
+  },
+  "netz-black-friday/js/consent.js": {
+    "mtime": 1795462791.8301117,
+    "seen": 1795464157.9736633,
+    "ast_hash": "22342885bac22288604d05e9f83c9e19",
+    "semantic_hash": "22342885bac22288604d05e9f83c9e19"
+  },
+  "netz-black-friday/js/hero3d.js": {
+    "mtime": 1795463701.904043,
+    "seen": 1795464157.973669,
+    "ast_hash": "704568b12a64a778e164184dcbd66aa6",
+    "semantic_hash": "704568b12a64a778e164184dcbd66aa6"
+  },
+  "netz-black-friday/js/main.js": {
+    "mtime": 1795463363.1262903,
+    "seen": 1795464157.9736755,
+    "ast_hash": "97b854b96d070766e34ac9354d6215fe",
+    "semantic_hash": "97b854b96d070766e34ac9354d6215fe"
+  },
+  "netz-black-friday/vercel.json": {
+    "mtime": 1795462791.8267636,
+    "seen": 1795464157.9736848,
+    "ast_hash": "22939238a7ec0424f45f0171357538ed",
+    "semantic_hash": "22939238a7ec0424f45f0171357538ed"
+  },
+  "memoria/project-netz-black-friday.md": {
+    "mtime": 1795463840.2725291,
+    "seen": 1795464157.9738147,
+    "ast_hash": "04719f11fb0dd3a794450ea8e6579254",
+    "semantic_hash": "04719f11fb0dd3a794450ea8e6579254"
+  },
+  "netz-black-friday/index.html": {
+    "mtime": 1795462957.7549534,
+    "seen": 1795464157.973829,
+    "ast_hash": "0e9562578d587d5149636f5485f4002e",
+    "semantic_hash": "0e9562578d587d5149636f5485f4002e"
+  },
+  "netz-black-friday/politica-de-privacidade.html": {
+    "mtime": 1795462804.9403155,
+    "seen": 1795464157.9738336,
+    "ast_hash": "eb80c3a7754ab434b576cb020038e3e6",
+    "semantic_hash": "eb80c3a7754ab434b576cb020038e3e6"
   }
 }

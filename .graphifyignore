@@ -10,3 +10,8 @@
 graphify-out/
 *.svg
 robots.txt
+backups/
+*.webp
+*.webm
+*.min.js
+scripts/login-shell.html
