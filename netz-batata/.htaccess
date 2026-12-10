@@ -35,3 +35,10 @@ Options -Indexes
 
 AddType font/woff2 .woff2
 AddType video/webm .webm
+
+# Link de parceiro do sistema NETZ: <página>/link/CODIGO abre a página e troca os botões (js/link-parceiro.js)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_URI} ^(.*/)link/([^/]+)/?$
+  RewriteRule ^ %1?link=%2 [R=302,L]
+</IfModule>

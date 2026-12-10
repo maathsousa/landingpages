@@ -43,6 +43,7 @@ Sem depoimentos, sem seção "onde atendemos". 3D só no hero (o resto da págin
 - CSP rígida ('self', sem inline) na meta tag e nos 4 lugares: meta, `_headers`, `vercel.json`, `.htaccess`.
 - LGPD: `js/consent.js` (Consent Mode v2, tudo negado), `GTM_ID` vazio de propósito,
   `politica-de-privacidade.html` (DPO dpo@netzenergia.com.br), `robots.txt`.
+- **Link de parceiro (obrigatório em toda LP):** copie `js/link-parceiro.js` do modelo e inclua `<script src="js/link-parceiro.js" defer></script>` por último no `<body>`. Quem chega por `<página>/link/QUALQUERCODIGO` vê a página normal e todos os botões da jornada passam a ir para `https://www.netzenergia.com.br/jornada-do-cliente/link/QUALQUERCODIGO`. Mantenha a regra `/link/:codigo` no `_redirects`, `vercel.json` e `.htaccess` (domínio próprio); no GitHub Pages quem trata é o `404.html` da raiz.
 - `prefers-reduced-motion` respeitado; página legível sem JS.
 - ffmpeg: `%LOCALAPPDATA%\Microsoft\WinGet\Packages\Gyan.FFmpeg*\...\bin\ffmpeg.exe` (fora do PATH).
 

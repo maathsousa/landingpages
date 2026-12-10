@@ -23,7 +23,7 @@ const SALT = 'netz-landingpages-v1';
 const ITERATIONS = 600000;
 
 // O que vai para o ar. Todo o resto (memoria/, .claude/, graphify-out/, PRODUCT.md...) fica de fora.
-const include = ['index.html', 'hub.css', 'hub-img',
+const include = ['index.html', '404.html', 'hub.css', 'hub-img',
   ...fs.readdirSync(ROOT).filter((n) => n.startsWith('netz-') && fs.statSync(n).isDirectory())];
 // Pastas publicadas abertas, sem login (páginas de campanha que vão para o público).
 const PUBLICAS = ['netz-black-friday'];
@@ -50,7 +50,8 @@ const htmlFiles = [];
     else if (e.name.endsWith('.html')) htmlFiles.push(p);
   }
 })(OUT);
-const publica = (file) => PUBLICAS.includes(path.relative(OUT, file).split(path.sep)[0]);
+// 404.html fica aberto: ele só converte <página>/link/CODIGO em <página>/?link=CODIGO (links de parceiro).
+const publica = (file) => PUBLICAS.includes(path.relative(OUT, file).split(path.sep)[0]) || path.relative(OUT, file) === '404.html';
 for (let i = htmlFiles.length - 1; i >= 0; i--) {
   if (publica(htmlFiles[i])) { console.log(`aberta (sem login): ${path.relative(OUT, htmlFiles[i])}`); htmlFiles.splice(i, 1); }
 }

@@ -30,3 +30,10 @@ Options -Indexes
   ExpiresByType image/jpeg "access plus 1 month"
   ExpiresByType image/svg+xml "access plus 1 month"
 </IfModule>
+
+# Link de parceiro do sistema NETZ: <página>/link/CODIGO abre a página e troca os botões (js/link-parceiro.js)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{REQUEST_URI} ^(.*/)link/([^/]+)/?$
+  RewriteRule ^ %1?link=%2 [R=302,L]
+</IfModule>

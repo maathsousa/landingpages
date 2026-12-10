@@ -1,0 +1,2 @@
+# Link de parceiro do sistema NETZ: /link/CODIGO abre a página e troca os botões (js/link-parceiro.js).
+/link/:codigo   /?link=:codigo   302

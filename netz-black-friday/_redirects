@@ -1,3 +1,5 @@
 # Link do Google Ads: blackfriday.netzenergia.com.br/quero-energia → jornada do cliente com as UTMs da campanha.
 /quero-energia   https://www.netzenergia.com.br/jornada-do-cliente?utm_source=lp&utm_medium=landing&utm_campaign=black-friday-2026-prorrogada   302
 /quero-energia/  https://www.netzenergia.com.br/jornada-do-cliente?utm_source=lp&utm_medium=landing&utm_campaign=black-friday-2026-prorrogada   302
+# Link de parceiro do sistema NETZ: /link/CODIGO abre a página e troca os botões (js/link-parceiro.js).
+/link/:codigo   /?link=:codigo   302
