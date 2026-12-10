@@ -24,6 +24,12 @@
   atualizaTopo();
   window.addEventListener('scroll', atualizaTopo, { passive: true });
 
+  /* ---------- Vídeo do hero: parado para quem pediu menos movimento ---------- */
+  var video = document.querySelector('[data-hero-video]');
+  if (video && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    video.removeAttribute('autoplay');
+    video.pause();
+  }
 
   /* ---------- Passos x diagrama ---------- */
   var diagrama = document.querySelector('.diagrama');
@@ -185,8 +191,12 @@
   gsap.registerPlugin(ScrollTrigger);
   var ease = 'expo.out';
 
-  /* ---------- Hero: entrada única dos textos (a cena 3D fica em js/hero3d.js) ---------- */
-  gsap.fromTo('[data-hero]', { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, stagger: 0.09, ease: ease, delay: 0.15 });
+  /* ---------- Hero: entrada única + parallax ---------- */
+  var heroImg = document.querySelector('.hero__img');
+  gsap.timeline({ defaults: { ease: ease } })
+    .to(heroImg, { scale: 1, duration: 2.2 }, 0)
+    .fromTo('[data-hero]', { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, stagger: 0.09 }, 0.15);
+  gsap.to(heroImg, { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
   /* ---------- Textos ---------- */
   gsap.utils.toArray('[data-reveal]').forEach(function (el) {

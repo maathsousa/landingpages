@@ -111,7 +111,8 @@
     } catch { apagar(); }
 
     if (!D.isHub) {
-      location.replace(D.hub + '?next=' + encodeURIComponent(location.pathname + location.hash));
+      // leva junto o ?link=CODIGO (link de parceiro) e as UTMs, para não se perderem no login
+      location.replace(D.hub + '?next=' + encodeURIComponent(location.pathname + location.search + location.hash));
       return;
     }
 

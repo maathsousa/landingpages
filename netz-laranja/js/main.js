@@ -25,10 +25,14 @@
   var hero = document.querySelector('.hero');
   function atualizaTopo() {
     topo.classList.toggle('is-solido', window.scrollY > 40);
-    if (whats && hero) whats.classList.toggle('is-escondido', window.scrollY < Math.min(hero.offsetHeight, window.innerHeight) * 0.6);
+    if (whats && hero) whats.classList.toggle('is-escondido', window.scrollY < hero.offsetHeight * 0.6);
   }
   atualizaTopo();
   window.addEventListener('scroll', atualizaTopo, { passive: true });
+
+  /* ---------- Vídeo do hero: parado para quem pediu menos movimento ---------- */
+  var video = document.querySelector('[data-hero-video]');
+  if (video && !movimento) { video.removeAttribute('autoplay'); video.pause(); }
 
   /* ---------- Simulador: economia em caixas de laranja ----------
      economia anual = conta mensal × 15% × 12
@@ -166,8 +170,11 @@
   gsap.registerPlugin(ScrollTrigger);
   var ease = 'expo.out';
 
-  /* ---------- Hero: entrada única dos textos (a cena 3D fica em js/hero3d.js) ---------- */
-  gsap.fromTo('[data-hero]', { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, stagger: 0.09, ease: ease, delay: 0.15 });
+  /* ---------- Hero: entrada única + parallax ---------- */
+  gsap.timeline({ defaults: { ease: ease } })
+    .to(video, { scale: 1, duration: 2.2 }, 0)
+    .fromTo('[data-hero]', { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, stagger: 0.09 }, 0.15);
+  gsap.to(video, { yPercent: 10, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
   /* ---------- Textos ---------- */
   gsap.utils.toArray('[data-reveal]').forEach(function (n) {

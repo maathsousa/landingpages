@@ -99,78 +99,29 @@ html { scrollbar-color: var(--roxo-600) var(--polpa-2); }
   .topo .btn--sm { padding: 0 14px; font-size: .82rem; }
 }
 
-/* ---------- Hero: da laranja ao suco (3D guiado pela rolagem, js/hero3d.js) ----------
-   Sem movimento ou sem JS: altura normal, imagem estática e só a primeira etapa.
-   Com movimento (.motion .is-3d): a seção fica alta e o palco gruda na tela enquanto a cena avança. */
+/* ---------- Hero ---------- */
 .hero {
-  position: relative; isolation: isolate;
-  color: var(--branco);
-  background-color: var(--roxo-900);
-  background-image:
-    radial-gradient(70% 60% at 72% 50%, rgba(242, 140, 30, .2) 0%, rgba(242, 140, 30, 0) 60%),
-    radial-gradient(120% 90% at 100% 0%, var(--roxo-600) 0%, var(--roxo-900) 55%, var(--roxo-950) 100%);
-}
-.hero__palco {
-  position: relative; overflow: hidden;
-  min-height: 100svh;
+  position: relative; isolation: isolate; overflow: hidden;
+  min-height: 100svh; max-height: 980px;
   display: flex; flex-direction: column; justify-content: center;
-  padding-block: 120px 96px;
+  padding-block: 120px 96px; color: var(--branco); background: var(--roxo-900);
 }
-.hero__cena { position: absolute; inset: 0 0 0 auto; width: 58%; z-index: 0; pointer-events: none; }
-.hero__poster, .hero__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.hero__poster { object-fit: contain; object-position: 50% 55%; transition: opacity .6s var(--ease); }
-.hero__canvas { opacity: 0; transition: opacity .8s var(--ease); }
-.hero.is-3d .hero__canvas { opacity: 1; }
-.hero.is-3d .hero__poster { opacity: 0; }
-
-.hero__inner { position: relative; z-index: 2; display: grid; }
-.hero__etapa { grid-area: 1 / 1; max-width: 580px; align-self: center; }
-.hero__etapa:not([data-etapa="0"]) { display: none; }
-.hero__titulo { font-weight: 800; font-size: clamp(2.5rem, 5.4vw, 4.9rem); line-height: 1.01; letter-spacing: -0.035em; max-width: 12.5ch; text-wrap: balance; }
-.hero__subtitulo { font-weight: 800; font-size: clamp(2.1rem, 4.4vw, 3.8rem); line-height: 1.05; letter-spacing: -0.03em; max-width: 13ch; text-wrap: balance; }
-.hero__texto { font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.6; color: rgba(255, 255, 255, .9); max-width: 46ch; margin-top: 26px; }
+.hero__media { position: absolute; inset: 0; z-index: -1; }
+.hero__media::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(30, 21, 80, .92) 0%, rgba(30, 21, 80, .78) 38%, rgba(30, 21, 80, .2) 72%, rgba(30, 21, 80, 0) 100%),
+    linear-gradient(180deg, rgba(30, 21, 80, .55) 0%, rgba(30, 21, 80, 0) 24%);
+}
+@media (max-width: 760px) {
+  .hero__media::after { background: linear-gradient(180deg, rgba(30, 21, 80, .62) 0%, rgba(30, 21, 80, .74) 50%, rgba(30, 21, 80, .92) 100%); }
+}
+.hero__video { width: 100%; height: 115%; object-fit: cover; object-position: 35% 50%; will-change: transform; }
+.hero__inner { position: relative; z-index: 2; }
+.hero__titulo { font-weight: 800; font-size: clamp(2.5rem, 6.2vw, 5.4rem); line-height: 1.01; letter-spacing: -0.035em; max-width: 12.5ch; text-wrap: balance; }
+.hero__texto { font-size: clamp(1.05rem, 1.4vw, 1.25rem); line-height: 1.6; color: rgba(255, 255, 255, .9); max-width: 48ch; margin-top: 26px; }
 .hero__texto strong { color: var(--branco); font-weight: 600; }
 .hero__acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 32px; margin-top: 38px; }
-
-.hero__trilha, .hero__rolar { display: none; }
-
-.motion .hero.is-3d { height: 460vh; }
-.motion .hero.is-3d .hero__palco { position: sticky; top: 0; height: 100svh; min-height: 0; }
-.motion .hero.is-3d .hero__etapa { display: block; opacity: 0; transform: translateY(24px); visibility: hidden;
-  transition: opacity .5s var(--ease), transform .7s var(--ease), visibility 0s .5s; }
-.motion .hero.is-3d .hero__etapa.is-ativo { opacity: 1; transform: none; visibility: visible; transition: opacity .6s var(--ease) .12s, transform .8s var(--ease) .12s, visibility 0s; }
-.motion .hero.is-3d .hero__trilha {
-  display: flex; gap: 6px; position: absolute; z-index: 3; left: 50%; bottom: 28px; transform: translateX(-50%);
-  list-style: none; margin: 0; padding: 6px; border-radius: 999px;
-  background: rgba(20, 13, 56, .6); border: 1px solid rgba(216, 208, 247, .14); backdrop-filter: blur(8px);
-}
-.hero__trilha li {
-  font: 700 .72rem/1 var(--f-titulo); letter-spacing: .06em; color: rgba(216, 208, 247, .7);
-  padding: 9px 14px; border-radius: 999px; transition: background .4s var(--ease), color .4s var(--ease);
-}
-.hero__trilha li.is-ativo { background: var(--laranja); color: var(--roxo-950); }
-.motion .hero.is-3d .hero__rolar {
-  display: block; position: absolute; z-index: 3; left: 50%; bottom: 84px; transform: translateX(-50%);
-  margin: 0; font: 600 .78rem/1 var(--f-titulo); letter-spacing: .12em; text-transform: uppercase; color: rgba(216, 208, 247, .75);
-  transition: opacity .4s var(--ease);
-}
-.hero.ja-rolou .hero__rolar { opacity: 0; }
-
-@media (max-width: 899px) {
-  .hero__palco { justify-content: flex-end; padding-block: 96px 120px; }
-  .hero__cena { inset: 60px 0 auto 0; width: 100%; height: 44%; }
-  .hero__poster { object-position: 50% 50%; }
-  .hero__titulo { font-size: clamp(2.2rem, 9vw, 3rem); }
-  .hero__subtitulo { font-size: clamp(1.9rem, 8vw, 2.6rem); }
-  .hero__texto { margin-top: 16px; font-size: 1.02rem; }
-  .hero__acoes { margin-top: 24px; }
-  .motion .hero.is-3d .hero__palco { padding-block: 88px 92px; }
-  .hero__trilha li { padding: 8px 10px; font-size: .66rem; }
-  .motion .hero.is-3d .hero__rolar { display: none; }
-}
-@media (max-width: 899px) and (max-height: 700px) {
-  .hero__texto { display: none; }
-}
 
 
 /* ---------- Como funciona (laranja que amadurece) ---------- */
@@ -393,7 +344,9 @@ div.pref { cursor: default; }
 
 /* ---------- Estados iniciais de animação (só com movimento liberado) ---------- */
 .motion [data-hero], .motion [data-reveal] { opacity: 0; }
+.motion .hero__video { transform: scale(1.08); }
 .motion-fallback:not(.gsap-ok) [data-hero], .motion-fallback:not(.gsap-ok) [data-reveal] { opacity: 1; }
+.motion-fallback:not(.gsap-ok) .hero__video { transform: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .irr__nevoa { animation: none; opacity: .7; }

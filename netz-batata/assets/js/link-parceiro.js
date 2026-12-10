@@ -28,8 +28,10 @@
       a.setAttribute('href', destino);
     });
   }
-  /* roda depois dos outros scripts que montam os links com UTM */
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(troca, 0); });
-  else setTimeout(troca, 0);
+  /* Roda já e repete por alguns segundos: depois dos scripts que montam os links com UTM e também nas páginas
+     abertas pela tela de login, onde DOMContentLoaded/load nem sempre disparam. */
+  troca();
+  [0, 150, 500, 1200, 2500, 5000].forEach(function (ms) { setTimeout(troca, ms); });
+  document.addEventListener('DOMContentLoaded', troca);
   window.addEventListener('load', troca);
 })();
